@@ -1,0 +1,5 @@
+.DS_Store
+*.o
+benchmark_table
+test_table
+internal/
