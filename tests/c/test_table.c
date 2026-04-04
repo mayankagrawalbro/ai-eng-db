@@ -1,5 +1,5 @@
-#include "sql.h"
-#include "table.h"
+#include "balarama/sql.h"
+#include "balarama/table.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -82,6 +82,14 @@ static ValueRef make_string(const char *value) {
     ref.type = COL_TYPE_STRING;
     ref.as.string_value = value;
     return ref;
+}
+
+static TablePredicate make_predicate(unsigned int column_index, TableFilterOp op, ValueRef value) {
+    TablePredicate predicate;
+    predicate.column_index = column_index;
+    predicate.op = op;
+    predicate.value = value;
+    return predicate;
 }
 
 static void assert_sorted_indexes(const Table *table) {
@@ -409,6 +417,186 @@ static void test_csv_import_with_header(void) {
     table_destroy(&table);
 }
 
+static void test_append_build_indexes_and_query(void) {
+    Table table;
+    ColumnDef cols[] = {
+        {"language", COL_TYPE_STRING},
+        {"repo", COL_TYPE_STRING},
+        {"split", COL_TYPE_STRING},
+        {"path", COL_TYPE_STRING},
+        {"func_name", COL_TYPE_STRING},
+        {"code_len_chars", COL_TYPE_INT},
+        {"doc_len_chars", COL_TYPE_INT},
+        {"code_line_count", COL_TYPE_INT},
+        {"has_docstring", COL_TYPE_INT}
+    };
+    ValueRef rows[][9] = {
+        {
+            make_string("python"),
+            make_string("repo_b"),
+            make_string("train"),
+            make_string("pkg/b.py"),
+            make_string("beta"),
+            make_int(220),
+            make_int(68),
+            make_int(18),
+            make_int(1)
+        },
+        {
+            make_string("go"),
+            make_string("repo_a"),
+            make_string("test"),
+            make_string("pkg/a_test.go"),
+            make_string("alpha"),
+            make_int(140),
+            make_int(32),
+            make_int(12),
+            make_int(1)
+        },
+        {
+            make_string("python"),
+            make_string("repo_a"),
+            make_string("test"),
+            make_string("pkg/a.py"),
+            make_string("gamma"),
+            make_int(95),
+            make_int(0),
+            make_int(7),
+            make_int(0)
+        }
+    };
+    RowID found[8];
+    size_t count = 0;
+    unsigned int i = 0;
+
+    table_init_empty(&table);
+    CHECK_STATUS(table_create(&table, "code_corpus", cols, 9U, 16U), TABLE_OK);
+    for (i = 0; i < 3U; i++) {
+        CHECK_STATUS(table_append(&table, rows[i], NULL), TABLE_OK);
+    }
+
+    CHECK_INT(table_indexes_ready(&table), 0);
+    CHECK_INT(table_find_eq(&table, 0U, make_string("python"), found, 8U), 0);
+    CHECK_STATUS(table_build_indexes(&table), TABLE_OK);
+    CHECK_INT(table_indexes_ready(&table), 1);
+
+    count = table_find_eq(&table, 0U, make_string("python"), found, 8U);
+    CHECK_INT(count, 2);
+    count = table_find_range(&table, 5U, make_int(90), make_int(150), found, 8U);
+    CHECK_INT(count, 2);
+    CHECK_INT(found[0], 2);
+    CHECK_INT(found[1], 1);
+    assert_sorted_indexes(&table);
+
+    table_destroy(&table);
+}
+
+static void test_native_filter_and_sum_filtered(void) {
+    Table table;
+    ColumnDef cols[] = {
+        {"language", COL_TYPE_STRING},
+        {"repo", COL_TYPE_STRING},
+        {"split", COL_TYPE_STRING},
+        {"code_len_chars", COL_TYPE_INT},
+        {"doc_len_chars", COL_TYPE_INT}
+    };
+    ValueRef rows[][5] = {
+        {make_string("python"), make_string("repo_a"), make_string("train"), make_int(120), make_int(30)},
+        {make_string("python"), make_string("repo_a"), make_string("train"), make_int(140), make_int(60)},
+        {make_string("python"), make_string("repo_b"), make_string("test"), make_int(90), make_int(5)},
+        {make_string("go"), make_string("repo_a"), make_string("train"), make_int(200), make_int(40)}
+    };
+    TablePredicate predicates[] = {
+        make_predicate(0U, TABLE_FILTER_EQ, make_string("python")),
+        make_predicate(4U, TABLE_FILTER_GE, make_int(20))
+    };
+    TablePredicate python_only[] = {
+        make_predicate(0U, TABLE_FILTER_EQ, make_string("python"))
+    };
+    RowID found[4];
+    size_t count = 0;
+    long long sum = 0;
+    TableValueCounts value_counts;
+    unsigned int i = 0;
+
+    table_init_empty(&table);
+    table_value_counts_init(&value_counts);
+    CHECK_STATUS(table_create(&table, "code_corpus", cols, 5U, 16U), TABLE_OK);
+    for (i = 0; i < 4U; i++) {
+        CHECK_STATUS(table_append(&table, rows[i], NULL), TABLE_OK);
+    }
+    CHECK_STATUS(table_build_indexes(&table), TABLE_OK);
+
+    count = table_filter(&table, predicates, 2U, found, 4U, 0U);
+    CHECK_INT(count, 2);
+    CHECK_INT(found[0], 0);
+    CHECK_INT(found[1], 1);
+
+    count = table_filter(&table, predicates, 2U, found, 1U, 1U);
+    CHECK_INT(count, 1);
+    CHECK_INT(found[0], 0);
+
+    CHECK_STATUS(table_sum_filtered(&table, 3U, predicates, 2U, &sum), TABLE_OK);
+    CHECK_INT(sum, 260);
+
+    CHECK_STATUS(table_value_counts(&table, 1U, python_only, 1U, 2U, &value_counts), TABLE_OK);
+    CHECK_INT(value_counts.entry_count, 2);
+    CHECK_STR(value_counts.entries[0].as.string_value, "repo_a");
+    CHECK_INT(value_counts.entries[0].count, 2);
+    CHECK_STR(value_counts.entries[1].as.string_value, "repo_b");
+    CHECK_INT(value_counts.entries[1].count, 1);
+    table_value_counts_destroy(&value_counts);
+
+    CHECK_STATUS(table_value_counts(&table, 1U, predicates, 2U, 2U, &value_counts), TABLE_OK);
+    CHECK_INT(value_counts.entry_count, 1);
+    CHECK_STR(value_counts.entries[0].as.string_value, "repo_a");
+    CHECK_INT(value_counts.entries[0].count, 2);
+    table_value_counts_destroy(&value_counts);
+
+    table_destroy(&table);
+}
+
+static void test_bulk_load_and_native_projection(void) {
+    Table table;
+    ColumnDef cols[] = {
+        {"language", COL_TYPE_STRING},
+        {"repo", COL_TYPE_STRING},
+        {"doc_len_chars", COL_TYPE_INT},
+        {"has_docstring", COL_TYPE_INT}
+    };
+    ValueRef rows[][4] = {
+        {make_string("python"), make_string("repo_b"), make_int(72), make_int(1)},
+        {make_string("go"), make_string("repo_a"), make_int(18), make_int(1)},
+        {make_string("python"), make_string("repo_a"), make_int(0), make_int(0)}
+    };
+    TablePredicate predicates[] = {
+        make_predicate(0U, TABLE_FILTER_EQ, make_string("python"))
+    };
+    TableProjection projection;
+    unsigned int columns[] = {1U, 2U};
+    size_t loaded = 0U;
+
+    table_init_empty(&table);
+    table_projection_init(&projection);
+    CHECK_STATUS(table_create(&table, "mini_corpus", cols, 4U, 8U), TABLE_OK);
+    CHECK_STATUS(table_load_rows(&table, &rows[0][0], 3U, &loaded), TABLE_OK);
+    CHECK_INT(loaded, 3);
+    CHECK_INT(table_indexes_ready(&table), 1);
+
+    CHECK_STATUS(table_project(&table, columns, 2U, predicates, 1U, 10U, &projection), TABLE_OK);
+    CHECK_INT(projection.row_count, 2);
+    CHECK_INT(projection.column_count, 2);
+    CHECK_INT(projection.rowids[0], 0);
+    CHECK_INT(projection.rowids[1], 2);
+    CHECK_STR(projection.cells[0].as.string_value, "repo_b");
+    CHECK_INT(projection.cells[1].as.int_value, 72);
+    CHECK_STR(projection.cells[2].as.string_value, "repo_a");
+    CHECK_INT(projection.cells[3].as.int_value, 0);
+
+    table_projection_destroy(&projection);
+    table_destroy(&table);
+}
+
 static void test_max_column_schema_and_types(void) {
     Table table;
     ColumnDef cols[] = {
@@ -418,7 +606,11 @@ static void test_max_column_schema_and_types(void) {
         {"c4", COL_TYPE_STRING},
         {"c5", COL_TYPE_INT},
         {"c6", COL_TYPE_STRING},
-        {"c7", COL_TYPE_INT}
+        {"c7", COL_TYPE_INT},
+        {"c8", COL_TYPE_STRING},
+        {"c9", COL_TYPE_INT},
+        {"c10", COL_TYPE_STRING},
+        {"c11", COL_TYPE_INT}
     };
     ValueRef values[] = {
         make_int(1),
@@ -427,18 +619,24 @@ static void test_max_column_schema_and_types(void) {
         make_string("four"),
         make_int(5),
         make_string("six"),
-        make_int(7)
+        make_int(7),
+        make_string("eight"),
+        make_int(9),
+        make_string("ten"),
+        make_int(11)
     };
     const RowSlot *row = NULL;
 
     table_init_empty(&table);
-    CHECK_STATUS(table_create(&table, "wide_table", cols, 7U, 8U), TABLE_OK);
+    CHECK_STATUS(table_create(&table, "wide_table", cols, 11U, 8U), TABLE_OK);
     CHECK_STATUS(table_insert(&table, values, NULL), TABLE_OK);
     row = table_get_row(&table, 0U);
     CHECK(row != NULL);
     CHECK_INT(row->values[0].as.int_value, 1);
     CHECK_STR(row->values[1].as.string_value, "two");
     CHECK_INT(row->values[6].as.int_value, 7);
+    CHECK_STR(row->values[7].as.string_value, "eight");
+    CHECK_INT(row->values[10].as.int_value, 11);
     table_destroy(&table);
 }
 
@@ -491,6 +689,9 @@ int main(void) {
     run_test("sql_create_and_insert", test_sql_create_and_insert);
     run_test("sql_select_queries", test_sql_select_queries);
     run_test("csv_import_with_header", test_csv_import_with_header);
+    run_test("append_build_indexes_and_query", test_append_build_indexes_and_query);
+    run_test("native_filter_and_sum_filtered", test_native_filter_and_sum_filtered);
+    run_test("bulk_load_and_native_projection", test_bulk_load_and_native_projection);
     run_test("max_column_schema_and_types", test_max_column_schema_and_types);
     run_test("capacity_100k", test_capacity_100k);
 

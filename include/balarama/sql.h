@@ -3,7 +3,7 @@
 
 #include <stddef.h>
 
-#include "table.h"
+#include "balarama/table.h"
 
 typedef struct {
     const Table *table;

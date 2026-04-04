@@ -25,7 +25,7 @@ The current `Makefile` builds `test_table` and runs the full suite.
 
 ## Current Passing Test Suite
 
-The following tests currently exist in [test_table.c](test_table.c) and are exercised by `make test`.
+The following tests currently exist in [../../tests/c/test_table.c](../../tests/c/test_table.c) and are exercised by `make test`.
 
 ### 1. `test_create_schema_and_empty_queries`
 

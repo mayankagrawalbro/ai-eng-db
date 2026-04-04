@@ -1,0 +1,567 @@
+{
+  "benchmark_name": "balarama_python_docs_vector",
+  "benchmark_mode": "release",
+  "native_lib": "/Users/mayankagrawal/Documents/Balarama/build/release/libbalarama_vector.dylib",
+  "dataset": {
+    "name": "python_docs_public",
+    "versions": [
+      "3.11",
+      "3.12",
+      "3.13"
+    ],
+    "rows": 957,
+    "dimension": 1024,
+    "metric": "cosine",
+    "query_count": 27,
+    "source_urls": {
+      "3.11": "https://docs.python.org/3.11/archives/python-3.11.15-docs-text.zip",
+      "3.12": "https://docs.python.org/3.12/archives/python-3.12-docs-text.zip",
+      "3.13": "https://docs.python.org/3.13/archives/python-3.13-docs-text.zip"
+    },
+    "downloaded_bytes_this_run": 0,
+    "cached_archive_bytes": 12269916,
+    "cache_dir": "artifacts/datasets/python-docs"
+  },
+  "ingest": {
+    "seconds": 0.07560395801556297,
+    "rows_per_second": 12658.067449365586
+  },
+  "scenarios": [
+    {
+      "name": "search_versioned_library",
+      "query_count": 27,
+      "collection_stats": {
+        "name": "python_docs",
+        "dimension": 1024,
+        "metric": "cosine",
+        "record_count": 957,
+        "live_count": 957,
+        "deleted_count": 0,
+        "metadata_schema": {
+          "product": "string",
+          "version": "string",
+          "section": "string",
+          "page": "string"
+        }
+      },
+      "metrics": {
+        "p50_ms": 1.6141250089276582,
+        "p95_ms": 1.7522707115858793,
+        "p99_ms": 1.7814426490804178,
+        "mean_ms": 1.609646664561566,
+        "max_ms": 1.7907919827848673,
+        "qps": 621.2543547700757,
+        "baseline_p50_ms": 10.226791986497119,
+        "baseline_p95_ms": 10.619395403773524,
+        "exact_topk_agreement_rate": 1.0,
+        "expected_top1_rate": 1.0,
+        "filter_compliance_rate": 1.0,
+        "average_returned_hits": 5.0,
+        "payload_bytes_returned": 153140
+      },
+      "sample_queries": [
+        {
+          "id": "3.11:q01",
+          "query": "How do I create a virtual environment?",
+          "where": {
+            "product": "python-docs",
+            "version": "3.11",
+            "section": "library"
+          },
+          "expected_id": "python-docs:3.11:library/venv.txt",
+          "hit_ids": [
+            "python-docs:3.11:library/venv.txt",
+            "python-docs:3.11:library/grp.txt",
+            "python-docs:3.11:library/asyncio.txt",
+            "python-docs:3.11:library/debug.txt",
+            "python-docs:3.11:library/modulefinder.txt"
+          ],
+          "baseline_ids": [
+            "python-docs:3.11:library/venv.txt",
+            "python-docs:3.11:library/grp.txt",
+            "python-docs:3.11:library/asyncio.txt",
+            "python-docs:3.11:library/debug.txt",
+            "python-docs:3.11:library/modulefinder.txt"
+          ]
+        },
+        {
+          "id": "3.11:q02",
+          "query": "How do I parse command-line options and arguments?",
+          "where": {
+            "product": "python-docs",
+            "version": "3.11",
+            "section": "library"
+          },
+          "expected_id": "python-docs:3.11:library/argparse.txt",
+          "hit_ids": [
+            "python-docs:3.11:library/argparse.txt",
+            "python-docs:3.11:library/optparse.txt",
+            "python-docs:3.11:library/getopt.txt",
+            "python-docs:3.11:library/debug.txt",
+            "python-docs:3.11:library/cmdline.txt"
+          ],
+          "baseline_ids": [
+            "python-docs:3.11:library/argparse.txt",
+            "python-docs:3.11:library/optparse.txt",
+            "python-docs:3.11:library/getopt.txt",
+            "python-docs:3.11:library/debug.txt",
+            "python-docs:3.11:library/cmdline.txt"
+          ]
+        },
+        {
+          "id": "3.11:q03",
+          "query": "How do I work with object-oriented filesystem paths?",
+          "where": {
+            "product": "python-docs",
+            "version": "3.11",
+            "section": "library"
+          },
+          "expected_id": "python-docs:3.11:library/pathlib.txt",
+          "hit_ids": [
+            "python-docs:3.11:library/pathlib.txt",
+            "python-docs:3.11:library/io.txt",
+            "python-docs:3.11:library/dbm.txt",
+            "python-docs:3.11:library/zipfile.txt",
+            "python-docs:3.11:library/pickle.txt"
+          ],
+          "baseline_ids": [
+            "python-docs:3.11:library/pathlib.txt",
+            "python-docs:3.11:library/io.txt",
+            "python-docs:3.11:library/dbm.txt",
+            "python-docs:3.11:library/zipfile.txt",
+            "python-docs:3.11:library/pickle.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "batch_versioned_library",
+      "query_count": 27,
+      "collection_stats": {
+        "name": "python_docs",
+        "dimension": 1024,
+        "metric": "cosine",
+        "record_count": 957,
+        "live_count": 957,
+        "deleted_count": 0,
+        "metadata_schema": {
+          "product": "string",
+          "version": "string",
+          "section": "string",
+          "page": "string"
+        }
+      },
+      "metrics": {
+        "total_ms": 40.88437499012798,
+        "per_query_ms": 1.5142361107454807,
+        "qps": 660.3989912165582,
+        "expected_top1_rate": 1.0,
+        "exact_topk_agreement_rate": 1.0,
+        "filter_compliance_rate": 1.0
+      }
+    },
+    {
+      "name": "search_versioned_library_after_delete",
+      "query_count": 27,
+      "collection_stats": {
+        "name": "python_docs",
+        "dimension": 1024,
+        "metric": "cosine",
+        "record_count": 957,
+        "live_count": 862,
+        "deleted_count": 95,
+        "metadata_schema": {
+          "product": "string",
+          "version": "string",
+          "section": "string",
+          "page": "string"
+        }
+      },
+      "metrics": {
+        "p50_ms": 1.5160839830059558,
+        "p95_ms": 1.6676375002134591,
+        "p99_ms": 1.6814564279047772,
+        "mean_ms": 1.4640216293089368,
+        "max_ms": 1.6825830098241568,
+        "qps": 683.050017827968,
+        "baseline_p50_ms": 9.974375017918646,
+        "baseline_p95_ms": 10.52563370030839,
+        "exact_topk_agreement_rate": 1.0,
+        "expected_top1_rate": 1.0,
+        "filter_compliance_rate": 1.0,
+        "average_returned_hits": 5.0,
+        "payload_bytes_returned": 157216,
+        "deleted_fraction": 0.1,
+        "deleted_records": 95,
+        "rebuild_ingest_seconds": 0.07293220900464803
+      },
+      "sample_queries": [
+        {
+          "id": "3.11:q01",
+          "query": "How do I create a virtual environment?",
+          "where": {
+            "product": "python-docs",
+            "version": "3.11",
+            "section": "library"
+          },
+          "expected_id": "python-docs:3.11:library/venv.txt",
+          "hit_ids": [
+            "python-docs:3.11:library/venv.txt",
+            "python-docs:3.11:library/grp.txt",
+            "python-docs:3.11:library/modulefinder.txt",
+            "python-docs:3.11:library/selectors.txt",
+            "python-docs:3.11:library/select.txt"
+          ],
+          "baseline_ids": [
+            "python-docs:3.11:library/venv.txt",
+            "python-docs:3.11:library/grp.txt",
+            "python-docs:3.11:library/modulefinder.txt",
+            "python-docs:3.11:library/selectors.txt",
+            "python-docs:3.11:library/select.txt"
+          ]
+        },
+        {
+          "id": "3.11:q02",
+          "query": "How do I parse command-line options and arguments?",
+          "where": {
+            "product": "python-docs",
+            "version": "3.11",
+            "section": "library"
+          },
+          "expected_id": "python-docs:3.11:library/argparse.txt",
+          "hit_ids": [
+            "python-docs:3.11:library/argparse.txt",
+            "python-docs:3.11:library/optparse.txt",
+            "python-docs:3.11:library/getopt.txt",
+            "python-docs:3.11:library/string.txt",
+            "python-docs:3.11:library/plistlib.txt"
+          ],
+          "baseline_ids": [
+            "python-docs:3.11:library/argparse.txt",
+            "python-docs:3.11:library/optparse.txt",
+            "python-docs:3.11:library/getopt.txt",
+            "python-docs:3.11:library/string.txt",
+            "python-docs:3.11:library/plistlib.txt"
+          ]
+        },
+        {
+          "id": "3.11:q03",
+          "query": "How do I work with object-oriented filesystem paths?",
+          "where": {
+            "product": "python-docs",
+            "version": "3.11",
+            "section": "library"
+          },
+          "expected_id": "python-docs:3.11:library/pathlib.txt",
+          "hit_ids": [
+            "python-docs:3.11:library/pathlib.txt",
+            "python-docs:3.11:library/io.txt",
+            "python-docs:3.11:library/zipfile.txt",
+            "python-docs:3.11:library/pickle.txt",
+            "python-docs:3.11:library/shelve.txt"
+          ],
+          "baseline_ids": [
+            "python-docs:3.11:library/pathlib.txt",
+            "python-docs:3.11:library/io.txt",
+            "python-docs:3.11:library/zipfile.txt",
+            "python-docs:3.11:library/pickle.txt",
+            "python-docs:3.11:library/shelve.txt"
+          ]
+        }
+      ]
+    }
+  ],
+  "comparators": [
+    {
+      "name": "sqlite_in_memory",
+      "ingest": {
+        "seconds": 0.05074066697852686,
+        "rows_per_second": 18860.611359424907
+      },
+      "scenario": {
+        "name": "sqlite_in_memory_versioned_library",
+        "query_count": 27,
+        "metrics": {
+          "p50_ms": 10.999541002092883,
+          "p95_ms": 11.867812476702966,
+          "p99_ms": 13.530188577133227,
+          "mean_ms": 11.200268443510005,
+          "max_ms": 14.108667004620656,
+          "qps": 89.28357432177886,
+          "exact_topk_agreement_rate": 1.0,
+          "expected_top1_rate": 1.0,
+          "filter_compliance_rate": 1.0,
+          "payload_bytes_returned": 153140
+        },
+        "sample_queries": [
+          {
+            "id": "3.11:q01",
+            "query": "How do I create a virtual environment?",
+            "where": {
+              "product": "python-docs",
+              "version": "3.11",
+              "section": "library"
+            },
+            "expected_id": "python-docs:3.11:library/venv.txt",
+            "hit_ids": [
+              "python-docs:3.11:library/venv.txt",
+              "python-docs:3.11:library/grp.txt",
+              "python-docs:3.11:library/asyncio.txt",
+              "python-docs:3.11:library/debug.txt",
+              "python-docs:3.11:library/modulefinder.txt"
+            ],
+            "baseline_ids": [
+              "python-docs:3.11:library/venv.txt",
+              "python-docs:3.11:library/grp.txt",
+              "python-docs:3.11:library/asyncio.txt",
+              "python-docs:3.11:library/debug.txt",
+              "python-docs:3.11:library/modulefinder.txt"
+            ]
+          },
+          {
+            "id": "3.11:q02",
+            "query": "How do I parse command-line options and arguments?",
+            "where": {
+              "product": "python-docs",
+              "version": "3.11",
+              "section": "library"
+            },
+            "expected_id": "python-docs:3.11:library/argparse.txt",
+            "hit_ids": [
+              "python-docs:3.11:library/argparse.txt",
+              "python-docs:3.11:library/optparse.txt",
+              "python-docs:3.11:library/getopt.txt",
+              "python-docs:3.11:library/debug.txt",
+              "python-docs:3.11:library/cmdline.txt"
+            ],
+            "baseline_ids": [
+              "python-docs:3.11:library/argparse.txt",
+              "python-docs:3.11:library/optparse.txt",
+              "python-docs:3.11:library/getopt.txt",
+              "python-docs:3.11:library/debug.txt",
+              "python-docs:3.11:library/cmdline.txt"
+            ]
+          },
+          {
+            "id": "3.11:q03",
+            "query": "How do I work with object-oriented filesystem paths?",
+            "where": {
+              "product": "python-docs",
+              "version": "3.11",
+              "section": "library"
+            },
+            "expected_id": "python-docs:3.11:library/pathlib.txt",
+            "hit_ids": [
+              "python-docs:3.11:library/pathlib.txt",
+              "python-docs:3.11:library/io.txt",
+              "python-docs:3.11:library/dbm.txt",
+              "python-docs:3.11:library/zipfile.txt",
+              "python-docs:3.11:library/pickle.txt"
+            ],
+            "baseline_ids": [
+              "python-docs:3.11:library/pathlib.txt",
+              "python-docs:3.11:library/io.txt",
+              "python-docs:3.11:library/dbm.txt",
+              "python-docs:3.11:library/zipfile.txt",
+              "python-docs:3.11:library/pickle.txt"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "lancedb_local",
+      "ingest": {
+        "seconds": 0.018157541984692216,
+        "rows_per_second": 52705.37172965385
+      },
+      "scenario": {
+        "name": "lancedb_local_versioned_library",
+        "query_count": 27,
+        "metrics": {
+          "p50_ms": 4.2967920016963035,
+          "p95_ms": 4.668345593381673,
+          "p99_ms": 5.410285492544061,
+          "mean_ms": 4.3680925920381455,
+          "max_ms": 5.670707992976531,
+          "qps": 228.93287606190637,
+          "exact_topk_agreement_rate": 1.0,
+          "expected_top1_rate": 1.0,
+          "filter_compliance_rate": 1.0,
+          "payload_bytes_returned": 153140
+        },
+        "sample_queries": [
+          {
+            "id": "3.11:q01",
+            "query": "How do I create a virtual environment?",
+            "where": {
+              "product": "python-docs",
+              "version": "3.11",
+              "section": "library"
+            },
+            "expected_id": "python-docs:3.11:library/venv.txt",
+            "hit_ids": [
+              "python-docs:3.11:library/venv.txt",
+              "python-docs:3.11:library/grp.txt",
+              "python-docs:3.11:library/asyncio.txt",
+              "python-docs:3.11:library/debug.txt",
+              "python-docs:3.11:library/modulefinder.txt"
+            ],
+            "baseline_ids": [
+              "python-docs:3.11:library/venv.txt",
+              "python-docs:3.11:library/grp.txt",
+              "python-docs:3.11:library/asyncio.txt",
+              "python-docs:3.11:library/debug.txt",
+              "python-docs:3.11:library/modulefinder.txt"
+            ]
+          },
+          {
+            "id": "3.11:q02",
+            "query": "How do I parse command-line options and arguments?",
+            "where": {
+              "product": "python-docs",
+              "version": "3.11",
+              "section": "library"
+            },
+            "expected_id": "python-docs:3.11:library/argparse.txt",
+            "hit_ids": [
+              "python-docs:3.11:library/argparse.txt",
+              "python-docs:3.11:library/optparse.txt",
+              "python-docs:3.11:library/getopt.txt",
+              "python-docs:3.11:library/debug.txt",
+              "python-docs:3.11:library/cmdline.txt"
+            ],
+            "baseline_ids": [
+              "python-docs:3.11:library/argparse.txt",
+              "python-docs:3.11:library/optparse.txt",
+              "python-docs:3.11:library/getopt.txt",
+              "python-docs:3.11:library/debug.txt",
+              "python-docs:3.11:library/cmdline.txt"
+            ]
+          },
+          {
+            "id": "3.11:q03",
+            "query": "How do I work with object-oriented filesystem paths?",
+            "where": {
+              "product": "python-docs",
+              "version": "3.11",
+              "section": "library"
+            },
+            "expected_id": "python-docs:3.11:library/pathlib.txt",
+            "hit_ids": [
+              "python-docs:3.11:library/pathlib.txt",
+              "python-docs:3.11:library/io.txt",
+              "python-docs:3.11:library/dbm.txt",
+              "python-docs:3.11:library/zipfile.txt",
+              "python-docs:3.11:library/pickle.txt"
+            ],
+            "baseline_ids": [
+              "python-docs:3.11:library/pathlib.txt",
+              "python-docs:3.11:library/io.txt",
+              "python-docs:3.11:library/dbm.txt",
+              "python-docs:3.11:library/zipfile.txt",
+              "python-docs:3.11:library/pickle.txt"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "duckdb_in_memory",
+      "ingest": {
+        "seconds": 74.152581250004,
+        "rows_per_second": 12.905821805089872
+      },
+      "scenario": {
+        "name": "duckdb_in_memory_versioned_library",
+        "query_count": 27,
+        "metrics": {
+          "p50_ms": 75.9879999968689,
+          "p95_ms": 79.30329978989903,
+          "p99_ms": 79.58746499207336,
+          "mean_ms": 74.52908948309616,
+          "max_ms": 79.62249999400228,
+          "qps": 13.417579725387744,
+          "exact_topk_agreement_rate": 1.0,
+          "expected_top1_rate": 1.0,
+          "filter_compliance_rate": 1.0,
+          "payload_bytes_returned": 153140
+        },
+        "sample_queries": [
+          {
+            "id": "3.11:q01",
+            "query": "How do I create a virtual environment?",
+            "where": {
+              "product": "python-docs",
+              "version": "3.11",
+              "section": "library"
+            },
+            "expected_id": "python-docs:3.11:library/venv.txt",
+            "hit_ids": [
+              "python-docs:3.11:library/venv.txt",
+              "python-docs:3.11:library/grp.txt",
+              "python-docs:3.11:library/asyncio.txt",
+              "python-docs:3.11:library/debug.txt",
+              "python-docs:3.11:library/modulefinder.txt"
+            ],
+            "baseline_ids": [
+              "python-docs:3.11:library/venv.txt",
+              "python-docs:3.11:library/grp.txt",
+              "python-docs:3.11:library/asyncio.txt",
+              "python-docs:3.11:library/debug.txt",
+              "python-docs:3.11:library/modulefinder.txt"
+            ]
+          },
+          {
+            "id": "3.11:q02",
+            "query": "How do I parse command-line options and arguments?",
+            "where": {
+              "product": "python-docs",
+              "version": "3.11",
+              "section": "library"
+            },
+            "expected_id": "python-docs:3.11:library/argparse.txt",
+            "hit_ids": [
+              "python-docs:3.11:library/argparse.txt",
+              "python-docs:3.11:library/optparse.txt",
+              "python-docs:3.11:library/getopt.txt",
+              "python-docs:3.11:library/debug.txt",
+              "python-docs:3.11:library/cmdline.txt"
+            ],
+            "baseline_ids": [
+              "python-docs:3.11:library/argparse.txt",
+              "python-docs:3.11:library/optparse.txt",
+              "python-docs:3.11:library/getopt.txt",
+              "python-docs:3.11:library/debug.txt",
+              "python-docs:3.11:library/cmdline.txt"
+            ]
+          },
+          {
+            "id": "3.11:q03",
+            "query": "How do I work with object-oriented filesystem paths?",
+            "where": {
+              "product": "python-docs",
+              "version": "3.11",
+              "section": "library"
+            },
+            "expected_id": "python-docs:3.11:library/pathlib.txt",
+            "hit_ids": [
+              "python-docs:3.11:library/pathlib.txt",
+              "python-docs:3.11:library/io.txt",
+              "python-docs:3.11:library/dbm.txt",
+              "python-docs:3.11:library/zipfile.txt",
+              "python-docs:3.11:library/pickle.txt"
+            ],
+            "baseline_ids": [
+              "python-docs:3.11:library/pathlib.txt",
+              "python-docs:3.11:library/io.txt",
+              "python-docs:3.11:library/dbm.txt",
+              "python-docs:3.11:library/zipfile.txt",
+              "python-docs:3.11:library/pickle.txt"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

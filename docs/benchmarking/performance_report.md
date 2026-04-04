@@ -32,7 +32,7 @@ The benchmark binary is built in release mode through:
 make benchmark
 ```
 
-That compiles [benchmark_table.c](benchmark_table.c) and [table.c](table.c) with `-O3 -DNDEBUG`.
+That compiles [benchmark_table.c](../../benchmarks/c/benchmark_table.c) and [table.c](../../src/core/table.c) with `-O3 -DNDEBUG`.
 
 ## Benchmark Workload
 
@@ -115,8 +115,7 @@ The main limiter is the current insert algorithm.
 
 Each insert maintains sorted column indexes immediately, and that means suffixes of index arrays can be shifted with `memmove(...)` during insert. See:
 
-- `table.c:216`
-- `table.c:557`
+- [../../src/core/table.c](../../src/core/table.c)
 
 That is excellent for lookup simplicity, but for unordered or random insert workloads it turns loading into an `O(n^2)` style process.
 

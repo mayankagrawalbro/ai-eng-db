@@ -1,0 +1,7 @@
+include README.md
+include LICENSE
+recursive-include include *.h
+recursive-include src *.c
+recursive-include python *.py
+recursive-include docs *.md
+recursive-include examples *.py

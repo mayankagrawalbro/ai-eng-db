@@ -1,0 +1,51 @@
+benchmark_name=balarama_lookup_benchmark
+benchmark_mode=release
+rows=1000000
+point_lookups=5000000
+bucket_lookups=1000000
+range_lookups=500000
+sum_runs=200
+bucket_size=100
+capacity_probe_rows=10000000
+sizeof_rowslot=120
+sizeof_indexentry=16
+estimated_bytes_per_row_1col=136
+estimated_bytes_per_row_3col=168
+estimated_bytes_per_row_7col=232
+estimated_bytes_10m_rows_1col=1360000000
+estimated_bytes_10m_rows_3col=1680000000
+estimated_bytes_10m_rows_7col=2320000000
+capacity_probe_status=TABLE_OK
+capacity_probe_seconds=0.000057
+rows_loaded=1000000
+load_seconds=0.069735
+load_rows_per_second=14340001.43
+point_lookup_seconds=0.488501
+point_lookup_ops_per_second=10235393.58
+bucket_lookup_seconds=0.874987
+bucket_lookup_ops_per_second=1142874.12
+range_lookup_seconds=0.458373
+range_lookup_ops_per_second=1090814.69
+range_lookup_average_hits=100
+sum_seconds=0.381228
+sum_ops_per_second=524.62
+sum_last_value=999999000000
+sink=199999955000000
+        2.29 real         2.25 user         0.04 sys
+           168984576  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               10410  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                  12  involuntary context switches
+          6681694996  instructions retired
+          7956291656  cycles elapsed
+           168920064  peak memory footprint

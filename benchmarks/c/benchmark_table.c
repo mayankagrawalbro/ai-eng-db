@@ -1,4 +1,4 @@
-#include "table.h"
+#include "balarama/table.h"
 
 #include <stdint.h>
 #include <stdio.h>

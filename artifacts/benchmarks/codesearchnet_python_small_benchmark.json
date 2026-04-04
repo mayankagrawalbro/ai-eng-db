@@ -1,0 +1,180 @@
+{
+  "benchmark_name": "balarama_codesearchnet_python_vector",
+  "benchmark_mode": "release",
+  "native_lib": "/Users/mayankagrawal/Documents/Balarama/build/release/libbalarama_vector.dylib",
+  "dataset": {
+    "name": "codesearchnet_python_public",
+    "rows": 20000,
+    "splits": {
+      "test": 20000,
+      "train": 0,
+      "valid": 0
+    },
+    "dimension": 128,
+    "metric": "cosine",
+    "query_count": 20,
+    "source_urls": {
+      "official": "https://github.com/github/CodeSearchNet",
+      "manifest_url": "https://datasets-server.huggingface.co/parquet?dataset=claudios%2Fcode_search_net&config=python",
+      "parquet_files": {
+        "train": [
+          "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/python/train/0000.parquet",
+          "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/python/train/0001.parquet",
+          "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/python/train/0002.parquet"
+        ],
+        "valid": [],
+        "test": [
+          "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/python/test/0000.parquet"
+        ]
+      }
+    },
+    "downloaded_bytes_this_run": 0,
+    "cached_dataset_bytes": 412115861,
+    "cache_dir": "artifacts/datasets/codesearchnet-python",
+    "manifest_path": "artifacts/datasets/codesearchnet-python/parquet_manifest.json",
+    "prepared_db_path": "artifacts/datasets/codesearchnet-python/codesearchnet_python_d128_m20000.sqlite3",
+    "max_rows": 20000,
+    "filter_shape": {
+      "repo": "string"
+    }
+  },
+  "ingest": {
+    "seconds": 1.1207510829844978,
+    "rows_per_second": 17845.175707295428
+  },
+  "scenarios": [
+    {
+      "name": "search_repo_filtered_python_code",
+      "query_count": 20,
+      "collection_stats": {
+        "name": "codesearchnet_python",
+        "dimension": 128,
+        "metric": "cosine",
+        "record_count": 20000,
+        "live_count": 20000,
+        "deleted_count": 0,
+        "metadata_schema": {
+          "repo": "string",
+          "path": "string",
+          "partition": "string",
+          "func_name": "string"
+        }
+      },
+      "metrics": {
+        "p50_ms": 1.150958487414755,
+        "p95_ms": 1.6080729081295433,
+        "p99_ms": 1.751681000459939,
+        "mean_ms": 1.1436001455876976,
+        "max_ms": 1.7875830235425383,
+        "qps": 874.4315081265565,
+        "baseline_p50_ms": 2.8365414909785613,
+        "baseline_p95_ms": 6.586949391930831,
+        "exact_topk_agreement_rate": 1.0,
+        "expected_top1_rate": 0.85,
+        "filter_compliance_rate": 1.0,
+        "average_returned_hits": 5.0,
+        "payload_bytes_returned": 19446
+      },
+      "sample_queries": [
+        {
+          "id": "codesearchnet-python:q001",
+          "query": "Write batch items to dynamodb table with provisioned throughout capacity.",
+          "where": {
+            "repo": "apache/airflow"
+          },
+          "expected_id": "codesearchnet-python:02f9fd0c40879eea3ff6b451",
+          "expected_path": "airflow/contrib/hooks/aws_dynamodb_hook.py",
+          "expected_func_name": "AwsDynamoDBHook.write_batch_data",
+          "hit_ids": [
+            "codesearchnet-python:02f9fd0c40879eea3ff6b451",
+            "codesearchnet-python:214a3dd15c8f6db38fc42293",
+            "codesearchnet-python:41299949600680e2a8936c47",
+            "codesearchnet-python:84d4f7ab81eb183a78adc89d",
+            "codesearchnet-python:d8d6b5e88138850bc05d3e7a"
+          ],
+          "baseline_ids": [
+            "codesearchnet-python:02f9fd0c40879eea3ff6b451",
+            "codesearchnet-python:214a3dd15c8f6db38fc42293",
+            "codesearchnet-python:41299949600680e2a8936c47",
+            "codesearchnet-python:84d4f7ab81eb183a78adc89d",
+            "codesearchnet-python:d8d6b5e88138850bc05d3e7a"
+          ]
+        },
+        {
+          "id": "codesearchnet-python:q002",
+          "query": "Return the index of a string of 0s and 1s.",
+          "where": {
+            "repo": "Qiskit/qiskit-terra"
+          },
+          "expected_id": "codesearchnet-python:010c88b6e7371ae7360ebfa3",
+          "expected_path": "qiskit/visualization/interactive/iplot_qsphere.py",
+          "expected_func_name": "bit_string_index",
+          "hit_ids": [
+            "codesearchnet-python:832a5f4082fe0463c027baa5",
+            "codesearchnet-python:010c88b6e7371ae7360ebfa3",
+            "codesearchnet-python:945eb6f2b34637d07a67ce70",
+            "codesearchnet-python:2407664170dbd9dd9e0cac76",
+            "codesearchnet-python:559e9db830df53ddc28d59c1"
+          ],
+          "baseline_ids": [
+            "codesearchnet-python:832a5f4082fe0463c027baa5",
+            "codesearchnet-python:010c88b6e7371ae7360ebfa3",
+            "codesearchnet-python:945eb6f2b34637d07a67ce70",
+            "codesearchnet-python:2407664170dbd9dd9e0cac76",
+            "codesearchnet-python:559e9db830df53ddc28d59c1"
+          ]
+        },
+        {
+          "id": "codesearchnet-python:q003",
+          "query": "Verifies that `parts` don't broadcast.",
+          "where": {
+            "repo": "tensorflow/probability"
+          },
+          "expected_id": "codesearchnet-python:00914b08d52b60c74422a6e6",
+          "expected_path": "tensorflow_probability/python/distributions/joint_distribution.py",
+          "expected_func_name": "maybe_check_wont_broadcast",
+          "hit_ids": [
+            "codesearchnet-python:c502cde22248f9e8a10c3b6f",
+            "codesearchnet-python:00914b08d52b60c74422a6e6",
+            "codesearchnet-python:a05c052c432b8e765549ecc0",
+            "codesearchnet-python:b7c23fba692ab8667a052263",
+            "codesearchnet-python:972d813bd4a1b45727acb280"
+          ],
+          "baseline_ids": [
+            "codesearchnet-python:c502cde22248f9e8a10c3b6f",
+            "codesearchnet-python:00914b08d52b60c74422a6e6",
+            "codesearchnet-python:a05c052c432b8e765549ecc0",
+            "codesearchnet-python:b7c23fba692ab8667a052263",
+            "codesearchnet-python:972d813bd4a1b45727acb280"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "batch_repo_filtered_python_code",
+      "query_count": 20,
+      "collection_stats": {
+        "name": "codesearchnet_python",
+        "dimension": 128,
+        "metric": "cosine",
+        "record_count": 20000,
+        "live_count": 20000,
+        "deleted_count": 0,
+        "metadata_schema": {
+          "repo": "string",
+          "path": "string",
+          "partition": "string",
+          "func_name": "string"
+        }
+      },
+      "metrics": {
+        "total_ms": 22.596081980736926,
+        "per_query_ms": 1.1298040990368463,
+        "qps": 885.1091980038807,
+        "expected_top1_rate": 0.85,
+        "exact_topk_agreement_rate": 1.0,
+        "filter_compliance_rate": 1.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,431 @@
+{
+  "balarama": {
+    "ingest_seconds": 0.09294200001750141,
+    "query_results": [
+      {
+        "count": 789,
+        "description": "python test slice in repo apache/airflow",
+        "example_count": 5,
+        "filters": {
+          "has_docstring": true,
+          "language": "python",
+          "min_doc_len": 20,
+          "repo": "apache/airflow",
+          "split": "test"
+        },
+        "id": "python_repo_test_docs",
+        "sum_code_len_chars": 927703
+      },
+      {
+        "count": 8453,
+        "description": "python language-wide filtered slice",
+        "example_count": 5,
+        "filters": {
+          "has_docstring": true,
+          "language": "python",
+          "max_code_lines": 160,
+          "min_doc_len": 20,
+          "min_path_depth": 1
+        },
+        "id": "python_language_slice",
+        "sum_code_len_chars": 9588564
+      },
+      {
+        "count": 2060,
+        "description": "java test slice in repo oblac/jodd",
+        "example_count": 5,
+        "filters": {
+          "has_docstring": true,
+          "language": "java",
+          "min_doc_len": 20,
+          "repo": "oblac/jodd",
+          "split": "test"
+        },
+        "id": "java_repo_test_docs",
+        "sum_code_len_chars": 1110009
+      },
+      {
+        "count": 8142,
+        "description": "java language-wide filtered slice",
+        "example_count": 5,
+        "filters": {
+          "has_docstring": true,
+          "language": "java",
+          "max_code_lines": 160,
+          "min_doc_len": 20,
+          "min_path_depth": 1
+        },
+        "id": "java_language_slice",
+        "sum_code_len_chars": 4840731
+      },
+      {
+        "count": 5624,
+        "description": "javascript language-wide filtered slice",
+        "example_count": 5,
+        "filters": {
+          "has_docstring": true,
+          "language": "javascript",
+          "max_code_lines": 160,
+          "min_doc_len": 20,
+          "min_path_depth": 1
+        },
+        "id": "javascript_language_slice",
+        "sum_code_len_chars": 4088121
+      },
+      {
+        "count": 328,
+        "description": "ruby train slice in repo ThoughtWorksStudios/oauth2_provider",
+        "example_count": 5,
+        "filters": {
+          "has_docstring": true,
+          "language": "ruby",
+          "max_code_lines": 120,
+          "min_doc_len": 10,
+          "repo": "ThoughtWorksStudios/oauth2_provider",
+          "split": "train"
+        },
+        "id": "ruby_repo_train_short",
+        "sum_code_len_chars": 168108
+      }
+    ],
+    "stats": {
+      "count": {
+        "mean_ms": 9.581094732063569,
+        "p50_ms": 11.649749998468906,
+        "p95_ms": 15.753083003801294,
+        "qps": 104.37220672220833
+      },
+      "examples": {
+        "mean_ms": 9.456651544579389,
+        "p50_ms": 11.475667008198798,
+        "p95_ms": 15.867834008531645,
+        "qps": 105.74567491314683
+      },
+      "sum_code_len_chars": {
+        "mean_ms": 12.39783327169293,
+        "p50_ms": 14.3452089978382,
+        "p95_ms": 21.152916000573896,
+        "qps": 80.65925537837545
+      }
+    }
+  },
+  "benchmark_mode": "release",
+  "benchmark_name": "codesearchnet_hybrid_slice_explorer",
+  "correctness": {
+    "count_match_rate": 1.0,
+    "example_count_match_rate": 1.0,
+    "sum_match_rate": 1.0
+  },
+  "dataset": {
+    "cached_dataset_bytes": 1374676219,
+    "csv_path": "artifacts/datasets/codesearchnet-metadata/codesearchnet_metadata_m50000.csv",
+    "downloaded_bytes_this_run": 0,
+    "language_counts": {
+      "go": 8760,
+      "java": 8761,
+      "javascript": 6197,
+      "php": 8760,
+      "python": 8761,
+      "ruby": 8761
+    },
+    "max_rows": 50000,
+    "metadata_path": "artifacts/datasets/codesearchnet-metadata/codesearchnet_metadata_m50000.json",
+    "row_count": 50000,
+    "source_urls": {
+      "languages": {
+        "go": {
+          "manifest_url": "https://datasets-server.huggingface.co/parquet?dataset=claudios%2Fcode_search_net&config=go",
+          "parquet_files": [
+            "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/go/test/0000.parquet",
+            "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/go/train/0000.parquet",
+            "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/go/validation/0000.parquet"
+          ]
+        },
+        "java": {
+          "manifest_url": "https://datasets-server.huggingface.co/parquet?dataset=claudios%2Fcode_search_net&config=java",
+          "parquet_files": [
+            "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/java/test/0000.parquet",
+            "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/java/train/0000.parquet",
+            "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/java/train/0001.parquet",
+            "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/java/validation/0000.parquet"
+          ]
+        },
+        "javascript": {
+          "manifest_url": "https://datasets-server.huggingface.co/parquet?dataset=claudios%2Fcode_search_net&config=javascript",
+          "parquet_files": [
+            "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/javascript/test/0000.parquet",
+            "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/javascript/train/0000.parquet",
+            "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/javascript/validation/0000.parquet"
+          ]
+        },
+        "php": {
+          "manifest_url": "https://datasets-server.huggingface.co/parquet?dataset=claudios%2Fcode_search_net&config=php",
+          "parquet_files": [
+            "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/php/test/0000.parquet",
+            "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/php/train/0000.parquet",
+            "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/php/train/0001.parquet",
+            "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/php/validation/0000.parquet"
+          ]
+        },
+        "python": {
+          "manifest_url": "https://datasets-server.huggingface.co/parquet?dataset=claudios%2Fcode_search_net&config=python",
+          "parquet_files": [
+            "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/python/test/0000.parquet",
+            "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/python/train/0000.parquet",
+            "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/python/train/0001.parquet",
+            "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/python/train/0002.parquet",
+            "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/python/validation/0000.parquet"
+          ]
+        },
+        "ruby": {
+          "manifest_url": "https://datasets-server.huggingface.co/parquet?dataset=claudios%2Fcode_search_net&config=ruby",
+          "parquet_files": [
+            "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/ruby/test/0000.parquet",
+            "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/ruby/train/0000.parquet",
+            "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/ruby/validation/0000.parquet"
+          ]
+        }
+      },
+      "official": "https://github.com/github/CodeSearchNet"
+    },
+    "split_counts": {
+      "test": 41762,
+      "train": 4273,
+      "validation": 3965
+    }
+  },
+  "duckdb": {
+    "ingest_seconds": 0.2830393750045914,
+    "query_results": [
+      {
+        "count": 789,
+        "description": "python test slice in repo apache/airflow",
+        "example_count": 5,
+        "filters": {
+          "has_docstring": true,
+          "language": "python",
+          "min_doc_len": 20,
+          "repo": "apache/airflow",
+          "split": "test"
+        },
+        "id": "python_repo_test_docs",
+        "sum_code_len_chars": 927703
+      },
+      {
+        "count": 8453,
+        "description": "python language-wide filtered slice",
+        "example_count": 5,
+        "filters": {
+          "has_docstring": true,
+          "language": "python",
+          "max_code_lines": 160,
+          "min_doc_len": 20,
+          "min_path_depth": 1
+        },
+        "id": "python_language_slice",
+        "sum_code_len_chars": 9588564
+      },
+      {
+        "count": 2060,
+        "description": "java test slice in repo oblac/jodd",
+        "example_count": 5,
+        "filters": {
+          "has_docstring": true,
+          "language": "java",
+          "min_doc_len": 20,
+          "repo": "oblac/jodd",
+          "split": "test"
+        },
+        "id": "java_repo_test_docs",
+        "sum_code_len_chars": 1110009
+      },
+      {
+        "count": 8142,
+        "description": "java language-wide filtered slice",
+        "example_count": 5,
+        "filters": {
+          "has_docstring": true,
+          "language": "java",
+          "max_code_lines": 160,
+          "min_doc_len": 20,
+          "min_path_depth": 1
+        },
+        "id": "java_language_slice",
+        "sum_code_len_chars": 4840731
+      },
+      {
+        "count": 5624,
+        "description": "javascript language-wide filtered slice",
+        "example_count": 5,
+        "filters": {
+          "has_docstring": true,
+          "language": "javascript",
+          "max_code_lines": 160,
+          "min_doc_len": 20,
+          "min_path_depth": 1
+        },
+        "id": "javascript_language_slice",
+        "sum_code_len_chars": 4088121
+      },
+      {
+        "count": 328,
+        "description": "ruby train slice in repo ThoughtWorksStudios/oauth2_provider",
+        "example_count": 5,
+        "filters": {
+          "has_docstring": true,
+          "language": "ruby",
+          "max_code_lines": 120,
+          "min_doc_len": 10,
+          "repo": "ThoughtWorksStudios/oauth2_provider",
+          "split": "train"
+        },
+        "id": "ruby_repo_train_short",
+        "sum_code_len_chars": 168108
+      }
+    ],
+    "stats": {
+      "count": {
+        "mean_ms": 0.7245681825390254,
+        "p50_ms": 0.6952080002520233,
+        "p95_ms": 0.8921460103010759,
+        "qps": 1380.1323658676383
+      },
+      "examples": {
+        "mean_ms": 1.6346667332320728,
+        "p50_ms": 1.7275419959332794,
+        "p95_ms": 2.055895500234328,
+        "qps": 611.7454889552894
+      },
+      "sum_code_len_chars": {
+        "mean_ms": 0.7742386395958337,
+        "p50_ms": 0.7600419921800494,
+        "p95_ms": 0.9229580173268914,
+        "qps": 1291.5914407501255
+      }
+    }
+  },
+  "queries": [
+    {
+      "description": "python test slice in repo apache/airflow",
+      "filters": {
+        "has_docstring": true,
+        "language": "python",
+        "min_doc_len": 20,
+        "repo": "apache/airflow",
+        "split": "test"
+      },
+      "id": "python_repo_test_docs"
+    },
+    {
+      "description": "python language-wide filtered slice",
+      "filters": {
+        "has_docstring": true,
+        "language": "python",
+        "max_code_lines": 160,
+        "min_doc_len": 20,
+        "min_path_depth": 1
+      },
+      "id": "python_language_slice"
+    },
+    {
+      "description": "java test slice in repo oblac/jodd",
+      "filters": {
+        "has_docstring": true,
+        "language": "java",
+        "min_doc_len": 20,
+        "repo": "oblac/jodd",
+        "split": "test"
+      },
+      "id": "java_repo_test_docs"
+    },
+    {
+      "description": "java language-wide filtered slice",
+      "filters": {
+        "has_docstring": true,
+        "language": "java",
+        "max_code_lines": 160,
+        "min_doc_len": 20,
+        "min_path_depth": 1
+      },
+      "id": "java_language_slice"
+    },
+    {
+      "description": "javascript language-wide filtered slice",
+      "filters": {
+        "has_docstring": true,
+        "language": "javascript",
+        "max_code_lines": 160,
+        "min_doc_len": 20,
+        "min_path_depth": 1
+      },
+      "id": "javascript_language_slice"
+    },
+    {
+      "description": "ruby train slice in repo ThoughtWorksStudios/oauth2_provider",
+      "filters": {
+        "has_docstring": true,
+        "language": "ruby",
+        "max_code_lines": 120,
+        "min_doc_len": 10,
+        "repo": "ThoughtWorksStudios/oauth2_provider",
+        "split": "train"
+      },
+      "id": "ruby_repo_train_short"
+    },
+    {
+      "description": "ruby language-wide filtered slice",
+      "filters": {
+        "has_docstring": true,
+        "language": "ruby",
+        "max_code_lines": 160,
+        "min_doc_len": 20,
+        "min_path_depth": 1
+      },
+      "id": "ruby_language_slice"
+    },
+    {
+      "description": "go test slice in repo kubernetes/test-infra",
+      "filters": {
+        "has_docstring": true,
+        "language": "go",
+        "min_doc_len": 20,
+        "repo": "kubernetes/test-infra",
+        "split": "test"
+      },
+      "id": "go_repo_test_docs"
+    },
+    {
+      "description": "go language-wide filtered slice",
+      "filters": {
+        "has_docstring": true,
+        "language": "go",
+        "max_code_lines": 160,
+        "min_doc_len": 20,
+        "min_path_depth": 1
+      },
+      "id": "go_language_slice"
+    },
+    {
+      "description": "php test slice in repo hunzhiwange/framework",
+      "filters": {
+        "has_docstring": true,
+        "language": "php",
+        "min_doc_len": 20,
+        "repo": "hunzhiwange/framework",
+        "split": "test"
+      },
+      "id": "php_repo_test_docs"
+    },
+    {
+      "description": "php language-wide filtered slice",
+      "filters": {
+        "has_docstring": true,
+        "language": "php",
+        "max_code_lines": 160,
+        "min_doc_len": 20,
+        "min_path_depth": 1
+      },
+      "id": "php_language_slice"
+    }
+  ]
+}

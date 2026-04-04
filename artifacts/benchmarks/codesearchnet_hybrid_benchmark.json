@@ -1,0 +1,928 @@
+{
+  "balarama": {
+    "families": {
+      "all_queries": {
+        "count": {
+          "mean_ms": 30.323552166616235,
+          "p50_ms": 28.11204150202684,
+          "p95_ms": 38.0856920091901,
+          "qps": 32.977666815067884
+        },
+        "examples": {
+          "mean_ms": 30.476649248157628,
+          "p50_ms": 28.075729496777058,
+          "p95_ms": 38.638610309863,
+          "qps": 32.81200606593758
+        },
+        "sum_code_len_chars": {
+          "mean_ms": 30.182982663973235,
+          "p50_ms": 27.186520979739726,
+          "p95_ms": 38.381839693465736,
+          "qps": 33.131251842569284
+        },
+        "top_repos": {
+          "mean_ms": 35.75979849362435,
+          "p50_ms": 38.85414599790238,
+          "p95_ms": 39.10177099896828,
+          "qps": 27.964363394785092
+        }
+      },
+      "broad_language_slices": {
+        "count": {
+          "mean_ms": 34.609277834533714,
+          "p50_ms": 37.2713334945729,
+          "p95_ms": 38.26854200451635,
+          "qps": 28.893986311444596
+        },
+        "examples": {
+          "mean_ms": 35.11168750022383,
+          "p50_ms": 38.17893749510404,
+          "p95_ms": 38.64232250634814,
+          "qps": 28.480545117451996
+        },
+        "sum_code_len_chars": {
+          "mean_ms": 34.92172933086598,
+          "p50_ms": 37.870583502808586,
+          "p95_ms": 38.4714274914586,
+          "qps": 28.63546620287611
+        },
+        "top_repos": {
+          "mean_ms": 35.75979849362435,
+          "p50_ms": 38.85414599790238,
+          "p95_ms": 39.10177099896828,
+          "qps": 27.964363394785092
+        }
+      },
+      "selective_repo_slices": {
+        "count": {
+          "mean_ms": 26.037826498698752,
+          "p50_ms": 26.002375001553446,
+          "p95_ms": 28.2282190019032,
+          "qps": 38.40566339321661
+        },
+        "examples": {
+          "mean_ms": 25.84161099609143,
+          "p50_ms": 25.590853998437524,
+          "p95_ms": 28.314843744738027,
+          "qps": 38.697277818757165
+        },
+        "sum_code_len_chars": {
+          "mean_ms": 25.444235997080494,
+          "p50_ms": 25.306520503363572,
+          "p95_ms": 26.946677229716443,
+          "qps": 39.30163201263899
+        },
+        "top_repos": {
+          "mean_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "qps": 0.0
+        }
+      }
+    },
+    "ingest_seconds": 2.558455291989958,
+    "query_results": [
+      {
+        "count": 10642,
+        "description": "python train slice in repo saltstack/salt",
+        "example_count": 5,
+        "filters": {
+          "has_docstring": true,
+          "language": "python",
+          "max_code_lines": 120,
+          "min_doc_len": 10,
+          "repo": "saltstack/salt",
+          "split": "train"
+        },
+        "id": "python_repo_train_short",
+        "sum_code_len_chars": 12331007
+      },
+      {
+        "count": 206036,
+        "description": "python language-wide filtered slice",
+        "example_count": 5,
+        "filters": {
+          "has_docstring": true,
+          "language": "python",
+          "max_code_lines": 160,
+          "min_doc_len": 20,
+          "min_path_depth": 1
+        },
+        "id": "python_language_slice",
+        "sum_code_len_chars": 206993412
+      },
+      {
+        "count": 13687,
+        "description": "java train slice in repo OpenLiberty/open-liberty",
+        "example_count": 5,
+        "filters": {
+          "has_docstring": true,
+          "language": "java",
+          "max_code_lines": 120,
+          "min_doc_len": 10,
+          "repo": "OpenLiberty/open-liberty",
+          "split": "train"
+        },
+        "id": "java_repo_train_short",
+        "sum_code_len_chars": 13881299
+      },
+      {
+        "count": 198582,
+        "description": "java language-wide filtered slice",
+        "example_count": 5,
+        "filters": {
+          "has_docstring": true,
+          "language": "java",
+          "max_code_lines": 160,
+          "min_doc_len": 20,
+          "min_path_depth": 1
+        },
+        "id": "java_language_slice",
+        "sum_code_len_chars": 134430071
+      },
+      {
+        "count": 1165,
+        "description": "javascript train slice in repo adobe/brackets",
+        "example_count": 5,
+        "filters": {
+          "has_docstring": true,
+          "language": "javascript",
+          "max_code_lines": 120,
+          "min_doc_len": 10,
+          "repo": "adobe/brackets",
+          "split": "train"
+        },
+        "id": "javascript_repo_train_short",
+        "sum_code_len_chars": 1050669
+      },
+      {
+        "count": 83462,
+        "description": "javascript language-wide filtered slice",
+        "example_count": 5,
+        "filters": {
+          "has_docstring": true,
+          "language": "javascript",
+          "max_code_lines": 160,
+          "min_doc_len": 20,
+          "min_path_depth": 1
+        },
+        "id": "javascript_language_slice",
+        "sum_code_len_chars": 60669149
+      }
+    ],
+    "stats": {
+      "count": {
+        "mean_ms": 30.323552166616235,
+        "p50_ms": 28.11204150202684,
+        "p95_ms": 38.0856920091901,
+        "qps": 32.977666815067884
+      },
+      "examples": {
+        "mean_ms": 30.476649248157628,
+        "p50_ms": 28.075729496777058,
+        "p95_ms": 38.638610309863,
+        "qps": 32.81200606593758
+      },
+      "sum_code_len_chars": {
+        "mean_ms": 30.182982663973235,
+        "p50_ms": 27.186520979739726,
+        "p95_ms": 38.381839693465736,
+        "qps": 33.131251842569284
+      },
+      "top_repos": {
+        "mean_ms": 35.75979849362435,
+        "p50_ms": 38.85414599790238,
+        "p95_ms": 39.10177099896828,
+        "qps": 27.964363394785092
+      }
+    },
+    "top_repo_results": [
+      {
+        "id": "python_language_slice",
+        "top_repos": [
+          {
+            "count": 10736,
+            "value": "saltstack/salt"
+          },
+          {
+            "count": 2271,
+            "value": "mitsei/dlkit"
+          },
+          {
+            "count": 2179,
+            "value": "materialsproject/pymatgen"
+          },
+          {
+            "count": 1846,
+            "value": "google/grr"
+          },
+          {
+            "count": 1700,
+            "value": "pypa/pipenv"
+          }
+        ]
+      },
+      {
+        "id": "java_language_slice",
+        "top_repos": [
+          {
+            "count": 12698,
+            "value": "OpenLiberty/open-liberty"
+          },
+          {
+            "count": 5489,
+            "value": "liferay/com-liferay-commerce"
+          },
+          {
+            "count": 3736,
+            "value": "VoltDB/voltdb"
+          },
+          {
+            "count": 3460,
+            "value": "Unidata/thredds"
+          },
+          {
+            "count": 2920,
+            "value": "Azure/azure-sdk-for-java"
+          }
+        ]
+      },
+      {
+        "id": "javascript_language_slice",
+        "top_repos": [
+          {
+            "count": 1159,
+            "value": "adobe/brackets"
+          },
+          {
+            "count": 733,
+            "value": "SAP/openui5"
+          },
+          {
+            "count": 682,
+            "value": "eslint/eslint"
+          },
+          {
+            "count": 495,
+            "value": "eclipse/orion.client"
+          },
+          {
+            "count": 365,
+            "value": "angular/material"
+          }
+        ]
+      },
+      {
+        "id": "ruby_language_slice",
+        "top_repos": [
+          {
+            "count": 5418,
+            "value": "Azure/azure-sdk-for-ruby"
+          },
+          {
+            "count": 496,
+            "value": "aws/aws-sdk-ruby"
+          },
+          {
+            "count": 375,
+            "value": "mare-imbrium/canis"
+          },
+          {
+            "count": 315,
+            "value": "ThoughtWorksStudios/oauth2_provider"
+          },
+          {
+            "count": 283,
+            "value": "rails/rails"
+          }
+        ]
+      },
+      {
+        "id": "go_language_slice",
+        "top_repos": [
+          {
+            "count": 60041,
+            "value": "aws/aws-sdk-go"
+          },
+          {
+            "count": 4445,
+            "value": "keybase/client"
+          },
+          {
+            "count": 4400,
+            "value": "luci/luci-go"
+          },
+          {
+            "count": 2578,
+            "value": "chromedp/cdproto"
+          },
+          {
+            "count": 2491,
+            "value": "cilium/cilium"
+          }
+        ]
+      },
+      {
+        "id": "php_language_slice",
+        "top_repos": [
+          {
+            "count": 1446,
+            "value": "claroline/Distribution"
+          },
+          {
+            "count": 1398,
+            "value": "chameleon-system/chameleon-shop"
+          },
+          {
+            "count": 1314,
+            "value": "CeusMedia/Common"
+          },
+          {
+            "count": 1171,
+            "value": "contao/contao"
+          },
+          {
+            "count": 1109,
+            "value": "yiisoft/yii2"
+          }
+        ]
+      }
+    ]
+  },
+  "benchmark_mode": "release",
+  "benchmark_name": "codesearchnet_hybrid_slice_explorer",
+  "correctness": {
+    "count_match_rate": 1.0,
+    "example_count_match_rate": 1.0,
+    "sum_match_rate": 1.0,
+    "top_repo_match_rate": 1.0
+  },
+  "dataset": {
+    "cached_dataset_bytes": 1374676219,
+    "csv_path": "artifacts/datasets/codesearchnet-metadata/codesearchnet_metadata_m1000000.csv",
+    "downloaded_bytes_this_run": 0,
+    "language_counts": {
+      "go": 213823,
+      "java": 213823,
+      "javascript": 91429,
+      "php": 213823,
+      "python": 213823,
+      "ruby": 53279
+    },
+    "max_rows": 1000000,
+    "metadata_path": "artifacts/datasets/codesearchnet-metadata/codesearchnet_metadata_m1000000.json",
+    "row_count": 1000000,
+    "source_urls": {
+      "languages": {
+        "go": {
+          "manifest_url": "https://datasets-server.huggingface.co/parquet?dataset=claudios%2Fcode_search_net&config=go",
+          "parquet_files": [
+            "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/go/test/0000.parquet",
+            "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/go/train/0000.parquet",
+            "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/go/validation/0000.parquet"
+          ]
+        },
+        "java": {
+          "manifest_url": "https://datasets-server.huggingface.co/parquet?dataset=claudios%2Fcode_search_net&config=java",
+          "parquet_files": [
+            "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/java/test/0000.parquet",
+            "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/java/train/0000.parquet",
+            "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/java/train/0001.parquet",
+            "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/java/validation/0000.parquet"
+          ]
+        },
+        "javascript": {
+          "manifest_url": "https://datasets-server.huggingface.co/parquet?dataset=claudios%2Fcode_search_net&config=javascript",
+          "parquet_files": [
+            "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/javascript/test/0000.parquet",
+            "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/javascript/train/0000.parquet",
+            "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/javascript/validation/0000.parquet"
+          ]
+        },
+        "php": {
+          "manifest_url": "https://datasets-server.huggingface.co/parquet?dataset=claudios%2Fcode_search_net&config=php",
+          "parquet_files": [
+            "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/php/test/0000.parquet",
+            "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/php/train/0000.parquet",
+            "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/php/train/0001.parquet",
+            "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/php/validation/0000.parquet"
+          ]
+        },
+        "python": {
+          "manifest_url": "https://datasets-server.huggingface.co/parquet?dataset=claudios%2Fcode_search_net&config=python",
+          "parquet_files": [
+            "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/python/test/0000.parquet",
+            "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/python/train/0000.parquet",
+            "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/python/train/0001.parquet",
+            "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/python/train/0002.parquet",
+            "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/python/validation/0000.parquet"
+          ]
+        },
+        "ruby": {
+          "manifest_url": "https://datasets-server.huggingface.co/parquet?dataset=claudios%2Fcode_search_net&config=ruby",
+          "parquet_files": [
+            "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/ruby/test/0000.parquet",
+            "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/ruby/train/0000.parquet",
+            "https://huggingface.co/datasets/claudios/code_search_net/resolve/refs%2Fconvert%2Fparquet/ruby/validation/0000.parquet"
+          ]
+        }
+      },
+      "official": "https://github.com/github/CodeSearchNet"
+    },
+    "split_counts": {
+      "test": 98487,
+      "train": 815111,
+      "validation": 86402
+    }
+  },
+  "duckdb": {
+    "families": {
+      "all_queries": {
+        "count": {
+          "mean_ms": 1.9481493363855407,
+          "p50_ms": 1.8164165085181594,
+          "p95_ms": 2.6367062382632867,
+          "qps": 513.3076717082324
+        },
+        "examples": {
+          "mean_ms": 4.103750085050706,
+          "p50_ms": 4.206166515359655,
+          "p95_ms": 5.745464250503574,
+          "qps": 243.6795563265018
+        },
+        "sum_code_len_chars": {
+          "mean_ms": 1.8896874995940987,
+          "p50_ms": 1.8119375017704442,
+          "p95_ms": 2.3588626470882446,
+          "qps": 529.188027234555
+        },
+        "top_repos": {
+          "mean_ms": 3.6309165006969124,
+          "p50_ms": 3.4022705076495185,
+          "p95_ms": 4.333760247391183,
+          "qps": 275.4125576305766
+        }
+      },
+      "broad_language_slices": {
+        "count": {
+          "mean_ms": 1.6870206697300698,
+          "p50_ms": 1.688000003923662,
+          "p95_ms": 1.9289264964754693,
+          "qps": 592.7609649027028
+        },
+        "examples": {
+          "mean_ms": 4.811722338975717,
+          "p50_ms": 4.805584001587704,
+          "p95_ms": 5.829801746585872,
+          "qps": 207.8257907568441
+        },
+        "sum_code_len_chars": {
+          "mean_ms": 1.7442151680976774,
+          "p50_ms": 1.679624998359941,
+          "p95_ms": 2.1749890001956373,
+          "qps": 573.3237609042505
+        },
+        "top_repos": {
+          "mean_ms": 3.6309165006969124,
+          "p50_ms": 3.4022705076495185,
+          "p95_ms": 4.333760247391183,
+          "qps": 275.4125576305766
+        }
+      },
+      "selective_repo_slices": {
+        "count": {
+          "mean_ms": 2.2092780030410117,
+          "p50_ms": 2.189938008086756,
+          "p95_ms": 2.712343746679835,
+          "qps": 452.63656209111167
+        },
+        "examples": {
+          "mean_ms": 3.395777831125694,
+          "p50_ms": 3.0216250015655532,
+          "p95_ms": 4.745448241010308,
+          "qps": 294.4833407044482
+        },
+        "sum_code_len_chars": {
+          "mean_ms": 2.0351598310905197,
+          "p50_ms": 1.993124998989515,
+          "p95_ms": 2.3774377477820963,
+          "qps": 491.36189930800674
+        },
+        "top_repos": {
+          "mean_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "qps": 0.0
+        }
+      }
+    },
+    "ingest_seconds": 0.34619379200739786,
+    "query_results": [
+      {
+        "count": 10642,
+        "description": "python train slice in repo saltstack/salt",
+        "example_count": 5,
+        "filters": {
+          "has_docstring": true,
+          "language": "python",
+          "max_code_lines": 120,
+          "min_doc_len": 10,
+          "repo": "saltstack/salt",
+          "split": "train"
+        },
+        "id": "python_repo_train_short",
+        "sum_code_len_chars": 12331007
+      },
+      {
+        "count": 206036,
+        "description": "python language-wide filtered slice",
+        "example_count": 5,
+        "filters": {
+          "has_docstring": true,
+          "language": "python",
+          "max_code_lines": 160,
+          "min_doc_len": 20,
+          "min_path_depth": 1
+        },
+        "id": "python_language_slice",
+        "sum_code_len_chars": 206993412
+      },
+      {
+        "count": 13687,
+        "description": "java train slice in repo OpenLiberty/open-liberty",
+        "example_count": 5,
+        "filters": {
+          "has_docstring": true,
+          "language": "java",
+          "max_code_lines": 120,
+          "min_doc_len": 10,
+          "repo": "OpenLiberty/open-liberty",
+          "split": "train"
+        },
+        "id": "java_repo_train_short",
+        "sum_code_len_chars": 13881299
+      },
+      {
+        "count": 198582,
+        "description": "java language-wide filtered slice",
+        "example_count": 5,
+        "filters": {
+          "has_docstring": true,
+          "language": "java",
+          "max_code_lines": 160,
+          "min_doc_len": 20,
+          "min_path_depth": 1
+        },
+        "id": "java_language_slice",
+        "sum_code_len_chars": 134430071
+      },
+      {
+        "count": 1165,
+        "description": "javascript train slice in repo adobe/brackets",
+        "example_count": 5,
+        "filters": {
+          "has_docstring": true,
+          "language": "javascript",
+          "max_code_lines": 120,
+          "min_doc_len": 10,
+          "repo": "adobe/brackets",
+          "split": "train"
+        },
+        "id": "javascript_repo_train_short",
+        "sum_code_len_chars": 1050669
+      },
+      {
+        "count": 83462,
+        "description": "javascript language-wide filtered slice",
+        "example_count": 5,
+        "filters": {
+          "has_docstring": true,
+          "language": "javascript",
+          "max_code_lines": 160,
+          "min_doc_len": 20,
+          "min_path_depth": 1
+        },
+        "id": "javascript_language_slice",
+        "sum_code_len_chars": 60669149
+      }
+    ],
+    "stats": {
+      "count": {
+        "mean_ms": 1.9481493363855407,
+        "p50_ms": 1.8164165085181594,
+        "p95_ms": 2.6367062382632867,
+        "qps": 513.3076717082324
+      },
+      "examples": {
+        "mean_ms": 4.103750085050706,
+        "p50_ms": 4.206166515359655,
+        "p95_ms": 5.745464250503574,
+        "qps": 243.6795563265018
+      },
+      "sum_code_len_chars": {
+        "mean_ms": 1.8896874995940987,
+        "p50_ms": 1.8119375017704442,
+        "p95_ms": 2.3588626470882446,
+        "qps": 529.188027234555
+      },
+      "top_repos": {
+        "mean_ms": 3.6309165006969124,
+        "p50_ms": 3.4022705076495185,
+        "p95_ms": 4.333760247391183,
+        "qps": 275.4125576305766
+      }
+    },
+    "top_repo_results": [
+      {
+        "id": "python_language_slice",
+        "top_repos": [
+          {
+            "count": 10736,
+            "value": "saltstack/salt"
+          },
+          {
+            "count": 2271,
+            "value": "mitsei/dlkit"
+          },
+          {
+            "count": 2179,
+            "value": "materialsproject/pymatgen"
+          },
+          {
+            "count": 1846,
+            "value": "google/grr"
+          },
+          {
+            "count": 1700,
+            "value": "pypa/pipenv"
+          }
+        ]
+      },
+      {
+        "id": "java_language_slice",
+        "top_repos": [
+          {
+            "count": 12698,
+            "value": "OpenLiberty/open-liberty"
+          },
+          {
+            "count": 5489,
+            "value": "liferay/com-liferay-commerce"
+          },
+          {
+            "count": 3736,
+            "value": "VoltDB/voltdb"
+          },
+          {
+            "count": 3460,
+            "value": "Unidata/thredds"
+          },
+          {
+            "count": 2920,
+            "value": "Azure/azure-sdk-for-java"
+          }
+        ]
+      },
+      {
+        "id": "javascript_language_slice",
+        "top_repos": [
+          {
+            "count": 1159,
+            "value": "adobe/brackets"
+          },
+          {
+            "count": 733,
+            "value": "SAP/openui5"
+          },
+          {
+            "count": 682,
+            "value": "eslint/eslint"
+          },
+          {
+            "count": 495,
+            "value": "eclipse/orion.client"
+          },
+          {
+            "count": 365,
+            "value": "angular/material"
+          }
+        ]
+      },
+      {
+        "id": "ruby_language_slice",
+        "top_repos": [
+          {
+            "count": 5418,
+            "value": "Azure/azure-sdk-for-ruby"
+          },
+          {
+            "count": 496,
+            "value": "aws/aws-sdk-ruby"
+          },
+          {
+            "count": 375,
+            "value": "mare-imbrium/canis"
+          },
+          {
+            "count": 315,
+            "value": "ThoughtWorksStudios/oauth2_provider"
+          },
+          {
+            "count": 283,
+            "value": "rails/rails"
+          }
+        ]
+      },
+      {
+        "id": "go_language_slice",
+        "top_repos": [
+          {
+            "count": 60041,
+            "value": "aws/aws-sdk-go"
+          },
+          {
+            "count": 4445,
+            "value": "keybase/client"
+          },
+          {
+            "count": 4400,
+            "value": "luci/luci-go"
+          },
+          {
+            "count": 2578,
+            "value": "chromedp/cdproto"
+          },
+          {
+            "count": 2491,
+            "value": "cilium/cilium"
+          }
+        ]
+      },
+      {
+        "id": "php_language_slice",
+        "top_repos": [
+          {
+            "count": 1446,
+            "value": "claroline/Distribution"
+          },
+          {
+            "count": 1398,
+            "value": "chameleon-system/chameleon-shop"
+          },
+          {
+            "count": 1314,
+            "value": "CeusMedia/Common"
+          },
+          {
+            "count": 1171,
+            "value": "contao/contao"
+          },
+          {
+            "count": 1109,
+            "value": "yiisoft/yii2"
+          }
+        ]
+      }
+    ]
+  },
+  "queries": [
+    {
+      "description": "python train slice in repo saltstack/salt",
+      "filters": {
+        "has_docstring": true,
+        "language": "python",
+        "max_code_lines": 120,
+        "min_doc_len": 10,
+        "repo": "saltstack/salt",
+        "split": "train"
+      },
+      "id": "python_repo_train_short"
+    },
+    {
+      "description": "python language-wide filtered slice",
+      "filters": {
+        "has_docstring": true,
+        "language": "python",
+        "max_code_lines": 160,
+        "min_doc_len": 20,
+        "min_path_depth": 1
+      },
+      "id": "python_language_slice"
+    },
+    {
+      "description": "java train slice in repo OpenLiberty/open-liberty",
+      "filters": {
+        "has_docstring": true,
+        "language": "java",
+        "max_code_lines": 120,
+        "min_doc_len": 10,
+        "repo": "OpenLiberty/open-liberty",
+        "split": "train"
+      },
+      "id": "java_repo_train_short"
+    },
+    {
+      "description": "java language-wide filtered slice",
+      "filters": {
+        "has_docstring": true,
+        "language": "java",
+        "max_code_lines": 160,
+        "min_doc_len": 20,
+        "min_path_depth": 1
+      },
+      "id": "java_language_slice"
+    },
+    {
+      "description": "javascript train slice in repo adobe/brackets",
+      "filters": {
+        "has_docstring": true,
+        "language": "javascript",
+        "max_code_lines": 120,
+        "min_doc_len": 10,
+        "repo": "adobe/brackets",
+        "split": "train"
+      },
+      "id": "javascript_repo_train_short"
+    },
+    {
+      "description": "javascript language-wide filtered slice",
+      "filters": {
+        "has_docstring": true,
+        "language": "javascript",
+        "max_code_lines": 160,
+        "min_doc_len": 20,
+        "min_path_depth": 1
+      },
+      "id": "javascript_language_slice"
+    },
+    {
+      "description": "ruby train slice in repo Azure/azure-sdk-for-ruby",
+      "filters": {
+        "has_docstring": true,
+        "language": "ruby",
+        "max_code_lines": 120,
+        "min_doc_len": 10,
+        "repo": "Azure/azure-sdk-for-ruby",
+        "split": "train"
+      },
+      "id": "ruby_repo_train_short"
+    },
+    {
+      "description": "ruby language-wide filtered slice",
+      "filters": {
+        "has_docstring": true,
+        "language": "ruby",
+        "max_code_lines": 160,
+        "min_doc_len": 20,
+        "min_path_depth": 1
+      },
+      "id": "ruby_language_slice"
+    },
+    {
+      "description": "go train slice in repo aws/aws-sdk-go",
+      "filters": {
+        "has_docstring": true,
+        "language": "go",
+        "max_code_lines": 120,
+        "min_doc_len": 10,
+        "repo": "aws/aws-sdk-go",
+        "split": "train"
+      },
+      "id": "go_repo_train_short"
+    },
+    {
+      "description": "go language-wide filtered slice",
+      "filters": {
+        "has_docstring": true,
+        "language": "go",
+        "max_code_lines": 160,
+        "min_doc_len": 20,
+        "min_path_depth": 1
+      },
+      "id": "go_language_slice"
+    },
+    {
+      "description": "php train slice in repo chameleon-system/chameleon-shop",
+      "filters": {
+        "has_docstring": true,
+        "language": "php",
+        "max_code_lines": 120,
+        "min_doc_len": 10,
+        "repo": "chameleon-system/chameleon-shop",
+        "split": "train"
+      },
+      "id": "php_repo_train_short"
+    },
+    {
+      "description": "php language-wide filtered slice",
+      "filters": {
+        "has_docstring": true,
+        "language": "php",
+        "max_code_lines": 160,
+        "min_doc_len": 20,
+        "min_path_depth": 1
+      },
+      "id": "php_language_slice"
+    }
+  ]
+}

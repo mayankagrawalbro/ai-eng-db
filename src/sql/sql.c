@@ -1,4 +1,4 @@
-#include "sql.h"
+#include "balarama/sql.h"
 
 #include <ctype.h>
 #include <errno.h>

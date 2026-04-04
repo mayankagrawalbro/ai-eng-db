@@ -1,5 +1,12 @@
 .DS_Store
-*.o
-benchmark_table
-test_table
+build/
+dist/
+dist-test-wheel/
+__pycache__/
+*.pyc
+*.pyo
+.venv/
 internal/
+artifacts/datasets/
+*.egg-info/
+python/balarama/_native/
